@@ -810,6 +810,8 @@ func (arena *Arena) Run() {
 	go arena.accessPoint.Run()
 	go arena.Plc.Run()
 
+	arena.lastDsPacketTime = time.Now()
+
 	for {
 		loopStartTime := time.Now()
 		arena.Update()
